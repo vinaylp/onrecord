@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wrapped/2026 • v40.in</title>
+    <meta name="description" content="Your Mac usage wrapped. 100% local. Built in the moonlight.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@200;300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #050608;
+            --fg: #e5e5e5;
+            --muted: #666;
+            --accent: #c3ff7b;
+            --accent-glow: rgba(195, 255, 123, 0.4);
+            --border: rgba(195, 255, 123, 0.1);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* === ATMOSPHERIC EFFECTS === */
+
+        /* Vignette */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Scanlines */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 51%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.15;
+        }
+
+        /* Animated Background Gradient */
+        .bg-gradient {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(17, 19, 24, 0.95) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(195, 255, 123, 0.02) 0%, transparent 50%);
+            animation: gradientShift 60s ease infinite;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-2%, 2%) rotate(1deg); }
+        }
+
+        /* Canvas Layers */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #starfield {
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        #grid {
+            z-index: -2;
+            opacity: 0.02;
+            mix-blend-mode: overlay;
+        }
+
+        /* Custom Cursor (Desktop Only) */
+        @media (hover: hover) and (pointer: fine) {
+            body {
+                cursor: none;
+            }
+
+            #custom-cursor {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 20px;
+                height: 20px;
+                border: 1px solid var(--accent);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 1000;
+                transition: width 0.2s, height 0.2s, background 0.2s;
+                mix-blend-mode: difference;
+            }
+
+            #custom-cursor.hovering {
+                width: 40px;
+                height: 40px;
+                background: rgba(195, 255, 123, 0.1);
+                border-color: transparent;
+            }
+        }
+
+        @media not all and (hover: hover) and (pointer: fine) {
+            #custom-cursor {
+                display: none !important;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === NAVIGATION === */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(5, 6, 8, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 14px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: text-shadow 0.3s;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 12px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* === CONTAINER === */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+        }
+
+        /* === HERO === */
+        .hero {
+            text-align: center;
+            padding: 80px 0 120px;
+        }
+
+        .terminal-prompt {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+        }
+
+        .terminal-prompt span {
+            color: var(--accent);
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 300;
+            margin-bottom: 24px;
+            color: var(--fg);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.4s forwards;
+        }
+
+        .accent {
+            color: var(--accent);
+            text-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 500px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === INSTALL BOX === */
+        .install-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 24px;
+            max-width: 700px;
+            margin: 0 auto 16px;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.8s forwards;
+            transition: all 0.3s;
+        }
+
+        .install-box:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(195, 255, 123, 0.1);
+        }
+
+        .install-box pre {
+            font-size: 13px;
+            color: var(--accent);
+            overflow-x: auto;
+            line-height: 1.8;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 6px 12px;
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 20px rgba(195, 255, 123, 0.2);
+        }
+
+        .meta {
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 1s forwards;
+        }
+
+        /* === SECTIONS === */
+        section {
+            margin: 120px 0;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* === GRID === */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(195, 255, 123, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            background: rgba(195, 255, 123, 0.05);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(195, 255, 123, 0.1);
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--fg);
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* === FEATURE LIST === */
+        .feature-list {
+            list-style: none;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 20px;
+            transition: color 0.2s;
+        }
+
+        .feature-list li:hover {
+            color: var(--accent);
+        }
+
+        .feature-list li:before {
+            content: "→";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            transition: transform 0.2s;
+        }
+
+        .feature-list li:hover:before {
+            transform: translateX(4px);
+        }
+
+        /* === THEMES === */
+        .themes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .theme {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 16px;
+            text-align: center;
+            font-size: 11px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .theme:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(195, 255, 123, 0.15);
+        }
+
+        .theme-color {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .theme:hover .theme-color {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* === INSTALLATION STEPS === */
+        .steps {
+            margin-top: 32px;
+        }
+
+        .step {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.2s; }
+        .step:nth-child(2) { animation-delay: 0.4s; }
+        .step:nth-child(3) { animation-delay: 0.6s; }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: all 0.3s;
+        }
+
+        .step:hover .step-num {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .step-content h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 12px;
+            font-size: 11px;
+            margin-top: 12px;
+            overflow-x: auto;
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+
+        .code-block:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(195, 255, 123, 0.1);
+        }
+
+        /* === PRIVACY BOX === */
+        .privacy-box {
+            background: rgba(195, 255, 123, 0.05);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            padding: 48px 32px;
+            text-align: center;
+            margin-top: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privacy-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(195, 255, 123, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .privacy-box h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
+            position: relative;
+        }
+
+        .privacy-box p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* === FOOTER === */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 48px 24px;
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .footer-links {
+            margin: 24px 0;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* === LINKS === */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            h1 { font-size: 40px; }
+            .nav-links { display: none; }
+            .grid { grid-template-columns: 1fr; }
+            .themes { grid-template-columns: repeat(2, 1fr); }
+            .step { flex-direction: column; }
+        }
+
+        /* === GLOWING TEXT === */
+        .glow {
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 10px var(--accent-glow); }
+            50% { text-shadow: 0 0 20px var(--accent-glow), 0 0 30px var(--accent-glow); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Atmospheric Effects -->
+    <div class="vignette"></div>
+    <div class="scanline"></div>
+    <div class="bg-gradient"></div>
+    <canvas id="starfield"></canvas>
+    <canvas id="grid"></canvas>
+    <div id="custom-cursor"></div>
+
+    <div class="content">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <a href="/" class="logo">wrapped/2026</a>
+                <div class="nav-links">
+                    <a href="#install">install</a>
+                    <a href="#features">features</a>
+                    <a href="https://github.com/vinaylp/wrapped-2026">github</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <div class="container">
+            <div class="hero">
+                <div class="terminal-prompt">$ <span>./mac_wrapped.py</span></div>
+
+                <h1 class="serif">your mac usage,<br><span class="accent glow">wrapped.</span></h1>
+
+                <p class="subtitle">
+                    9 slides. 12 themes. 100% local processing.<br>
+                    built for the ones who code at 3am.
+                </p>
+
+                <div class="install-box">
+                    <button class="copy-btn" onclick="copy('curl -O https://raw.githubusercontent.com/vinaylp/wrapped-2026/main/mac_wrapped.py && python3 mac_wrapped.py')">copy</button>
+                    <pre>curl -O https://raw.githubusercontent.com/vinaylp/wrapped-2026/main/mac_wrapped.py && python3 mac_wrapped.py</pre>
+                </div>
+
+                <p class="meta">macOS only • ~30 seconds • zero network requests</p>
+            </div>
+
+            <!-- Features -->
+            <section id="features">
+                <div class="section-title">// features</div>
+
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">built-in screenshots</div>
+                        <div class="card-desc">8 save buttons across 9 slides. square (1:1) output perfect for instagram. watermark only during capture.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">12 wild themes</div>
+                        <div class="card-desc">v40.in default. deep space. cyberpunk. midnight blue. neon red. teal dream. sunset. forest. pink haze. gold rush. arctic. lava.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">100% private</div>
+                        <div class="card-desc">reads screen time db locally. zero network access. no uploads. no tracking. open source. your data stays yours.</div>
+                    </div>
+                </div>
+
+                <div class="grid" style="margin-top: 24px;">
+                    <div class="card">
+                        <div class="card-title">smart analytics</div>
+                        <div class="card-desc">top apps, categories, peak hours, busiest days, night owl percentage, workflow dna, behavioral patterns.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">one simple script</div>
+                        <div class="card-desc">not 5 different scripts. just one. pure python 3. no dependencies. does everything.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">instant generation</div>
+                        <div class="card-desc">generates in ~30 seconds. no uploads. no waiting. no servers. just your mac and you.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Installation -->
+            <section id="install">
+                <div class="section-title">// installation</div>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <h3>download & run</h3>
+                            <p>copy and paste into terminal</p>
+                            <div class="code-block">curl -O https://raw.githubusercontent.com/vinaylp/wrapped-2026/main/mac_wrapped.py<br>python3 mac_wrapped.py</div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <h3>grant permissions</h3>
+                            <p>system settings → privacy & security → full disk access → enable for terminal</p>
+                            <div class="code-block" style="color: var(--muted);"># required to read screen time database</div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <h3>choose your vibe</h3>
+                            <p>pick a theme, select time period, and generate your wrapped report</p>
+                            <div class="code-block">wrapped_2026_[timestamp].html → opens automatically</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What Gets Analyzed -->
+            <section>
+                <div class="section-title">// what gets analyzed</div>
+
+                <div class="grid">
+                    <div>
+                        <div class="card-title" style="margin-bottom: 16px;">we read:</div>
+                        <ul class="feature-list">
+                            <li>app name & bundle id</li>
+                            <li>timestamps of app switches</li>
+                            <li>usage counts (not duration)</li>
+                            <li>screen time database only</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="card-title" style="margin-bottom: 16px;">we don't read:</div>
+                        <ul class="feature-list">
+                            <li>actual screen time duration</li>
+                            <li>websites visited</li>
+                            <li>keystrokes or screenshots</li>
+                            <li>personal content</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="privacy-box">
+                    <h3>100% local. zero network access.</h3>
+                    <p>
+                        all processing happens on your mac. no servers. no uploads. no tracking.<br>
+                        open source on github. audit the code yourself.
+                    </p>
+                </div>
+
+                <div style="text-align: center; margin-top: 48px;">
+                    <div style="margin-bottom: 16px; color: var(--muted); font-size: 12px;">
+                        skeptical? copy the full script and ask chatgpt or claude to verify it's safe:
+                    </div>
+                    <button class="copy-btn" style="position: static; padding: 12px 24px; font-size: 12px;" onclick="copyScriptForReview()">
+                        📋 copy script for ai review
+                    </button>
+                </div>
+            </section>
+
+            <!-- Themes -->
+            <section>
+                <div class="section-title">// themes</div>
+
+                <div class="themes">
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #050608 0%, #001628 100%);"></div>
+                        v40.in
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);"></div>
+                        deep space
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #1a0033 0%, #330066 100%);"></div>
+                        cyberpunk
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+                        midnight blue
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);"></div>
+                        neon red
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #001219 0%, #005f73 100%);"></div>
+                        teal dream
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #1a0f0a 0%, #3d2314 100%);"></div>
+                        sunset glow
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #0a1810 0%, #1a2f24 100%);"></div>
+                        forest night
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #1a0f1e 0%, #2d1b33 100%);"></div>
+                        pink haze
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #1a1408 0%, #332814 100%);"></div>
+                        gold rush
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #0a1419 0%, #152833 100%);"></div>
+                        arctic
+                    </div>
+                    <div class="theme">
+                        <div class="theme-color" style="background: linear-gradient(135deg, #1a0a00 0%, #331400 100%);"></div>
+                        lava
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p>💚 built by <a href="https://twitter.com/vinay">vinay</a> • founder, <a href="https://layerpath.com">layerpath</a></p>
+
+                <div class="footer-links">
+                    <a href="https://github.com/vinaylp/wrapped-2026">github</a>
+                    <a href="https://twitter.com/vinay">twitter</a>
+                    <a href="https://v40.in">v40.in</a>
+                </div>
+
+                <p style="margin-top: 24px; opacity: 0.6;">
+                    for the ones who code at 3am. for the night owls. for the builders.<br>
+                    your data, your mac, your wrapped.
+                </p>
+
+                <p style="margin-top: 24px; font-size: 10px;">
+                    not affiliated with apple or spotify
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // === STARFIELD ANIMATION ===
+        const starfield = document.getElementById('starfield');
+        const starCtx = starfield.getContext('2d');
+        starfield.width = window.innerWidth;
+        starfield.height = window.innerHeight;
+
+        const stars = [];
+        const starCount = 300;
+
+        for (let i = 0; i < starCount; i++) {
+            stars.push({
+                x: Math.random() * starfield.width,
+                y: Math.random() * starfield.height,
+                radius: Math.random() * 1.5,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3,
+                opacity: Math.random() * 0.8 + 0.2
+            });
+        }
+
+        function animateStarfield() {
+            starCtx.clearRect(0, 0, starfield.width, starfield.height);
+
+            stars.forEach(star => {
+                starCtx.beginPath();
+                starCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                starCtx.fillStyle = `rgba(195, 255, 123, ${star.opacity})`;
+                starCtx.fill();
+
+                star.x += star.vx;
+                star.y += star.vy;
+
+                if (star.x < 0) star.x = starfield.width;
+                if (star.x > starfield.width) star.x = 0;
+                if (star.y < 0) star.y = starfield.height;
+                if (star.y > starfield.height) star.y = 0;
+            });
+
+            requestAnimationFrame(animateStarfield);
+        }
+
+        animateStarfield();
+
+        // === GRID ANIMATION ===
+        const grid = document.getElementById('grid');
+        const gridCtx = grid.getContext('2d');
+        grid.width = window.innerWidth;
+        grid.height = window.innerHeight;
+
+        function drawGrid() {
+            gridCtx.strokeStyle = 'rgba(195, 255, 123, 0.1)';
+            gridCtx.lineWidth = 0.5;
+
+            const gridSize = 50;
+            for (let x = 0; x < grid.width; x += gridSize) {
+                gridCtx.beginPath();
+                gridCtx.moveTo(x, 0);
+                gridCtx.lineTo(x, grid.height);
+                gridCtx.stroke();
+            }
+
+            for (let y = 0; y < grid.height; y += gridSize) {
+                gridCtx.beginPath();
+                gridCtx.moveTo(0, y);
+                gridCtx.lineTo(grid.width, y);
+                gridCtx.stroke();
+            }
+        }
+
+        drawGrid();
+
+        // === CUSTOM CURSOR ===
+        const cursor = document.getElementById('custom-cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        // Cursor hover effects
+        const hoverElements = document.querySelectorAll('a, button, .card, .theme');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        // === WINDOW RESIZE ===
+        window.addEventListener('resize', () => {
+            starfield.width = window.innerWidth;
+            starfield.height = window.innerHeight;
+            grid.width = window.innerWidth;
+            grid.height = window.innerHeight;
+            drawGrid();
+        });
+
+        // === COPY TO CLIPBOARD ===
+        function copy(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ copied';
+                btn.style.borderColor = 'var(--accent)';
+                btn.style.color = 'var(--accent)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.borderColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // === SMOOTH SCROLL ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // === COPY SCRIPT FOR AI REVIEW ===
+        async function copyScriptForReview() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+
+            const prompt = `Please review this Python script for security and safety. I want to run it on my Mac to analyze my app usage data.
+
+Key questions:
+1. Does it make any network requests or upload data anywhere?
+2. Does it access anything beyond macOS Screen Time database?
+3. Are there any security concerns or malicious code?
+4. Is it safe to run on my computer?
+
+First, download the script:
+curl -O https://raw.githubusercontent.com/vinaylp/wrapped-2026/main/mac_wrapped.py
+
+Then paste the full contents of mac_wrapped.py below this message for review.`;
+
+            try {
+                await navigator.clipboard.writeText(prompt);
+
+                btn.textContent = '✓ copied! paste into chatgpt or claude';
+                btn.style.borderColor = 'var(--accent)';
+                btn.style.color = 'var(--accent)';
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.borderColor = '';
+                    btn.style.color = '';
+                }, 4000);
+
+            } catch (error) {
+                btn.textContent = '✗ copy failed';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
