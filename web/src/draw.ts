@@ -60,6 +60,7 @@ export interface DiscOpts {
   months?: boolean;
   label?: 'cover' | 'plain' | 'none';
   id?: string;
+  data?: boolean;               // false draws the blank lacquer: grooves and label, no marks
 }
 
 const pol = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
@@ -105,6 +106,7 @@ export function disc(rec: Rec, o: DiscOpts): string {
     const r0 = rOut - band * (i + 1), h = band * 0.86, base = r0 + band * 0.07;
     g += `<circle cx="${cx}" cy="${cy}" r="${(r0 + band * 0.035).toFixed(1)}" fill="none" stroke="${GROOVE}" stroke-width="0.8"/>`;
     const sw = Math.max(0.6, ((2 * Math.PI * (base + h / 2)) / D) * 0.46);
+    if (o.data === false) return;
     let path = '';
     for (let d = l.c0; d <= l.c1; d++) {
       const v = l.norm[d];
@@ -125,6 +127,24 @@ export function disc(rec: Rec, o: DiscOpts): string {
       g += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${rm.toFixed(1)} ${rm.toFixed(1)} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${GAP}" stroke-width="${Math.max(1, sw * 0.9).toFixed(1)}" stroke-dasharray="1 ${Math.max(3, sw * 2.6).toFixed(1)}" fill="none"/>`;
     }
   });
+
+  if (!lanes.length && o.data !== false) {
+    // Nothing counted yet: draw what was typed (solid) and what your AI recalled (dashed), one groove each.
+    const list = rec.tracks.slice(0, 8);
+    const bw = (rOut - rIn) / Math.max(4, list.length);
+    list.forEach((tr, i) => {
+      const rr = rOut - bw * (i + 0.5), col = tr.outline ? rec.palette.label : rec.palette.sticker;
+      g += `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="${GROOVE}" stroke-width="${(bw * 0.5).toFixed(1)}"/>`;
+      if (tr.days <= 1) {
+        const [x, y] = pol(cx, cy, rr, ang(tr.start + 0.5));
+        g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(bw * 0.28).toFixed(1)}" fill="${tr.outline ? 'none' : col}" stroke="${col}" stroke-width="${Math.max(1.5, r * 0.004).toFixed(1)}"/>`;
+      } else {
+        const [x0, y0] = pol(cx, cy, rr, ang(tr.start)), [x1, y1] = pol(cx, cy, rr, ang(tr.end + 1));
+        const large = tr.end - tr.start + 1 > D / 2 ? 1 : 0;
+        g += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${rr.toFixed(1)} ${rr.toFixed(1)} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${(bw * 0.42).toFixed(1)}" stroke-linecap="round"${tr.outline ? ` stroke-dasharray="${(bw * 0.25).toFixed(1)} ${(bw * 0.35).toFixed(1)}"` : ''}/>`;
+      }
+    });
+  }
 
   if (o.hi) {
     const a0 = ang(o.hi.start), a1 = ang(o.hi.end + 1);
@@ -232,9 +252,16 @@ export function cards(rec: Rec): Card[] {
 const DIAL = { cx: 540, cy: 1560, r: 690 };
 
 /** The story frame without the disc's rotation: text block for one card. The disc is drawn by `storyDisc`. */
-export function storyText(rec: Rec, c: Card, i: number, total: number): string {
+export function storyText(rec: Rec, c: Card, i: number, total: number): string { return story(rec, c, i, total).svg; }
+
+/** How far the record and needle sink below their resting place so a card's words never run into them. */
+export function sinkFor(rec: Rec, c: Card, i: number, total: number): number {
+  return Math.round(Math.max(0, Math.min(560, story(rec, c, i, total).bottom + 64 - 770)));
+}
+
+function story(rec: Rec, c: Card, i: number, total: number): { svg: string; bottom: number } {
   const p = rec.palette;
-  let s = '';
+  let s = '', bottom = 0;
   // progress
   const pw = (1080 - 96 - (total - 1) * 6) / total;
   for (let k = 0; k < total; k++) s += `<rect x="${(48 + k * (pw + 6)).toFixed(1)}" y="40" width="${pw.toFixed(1)}" height="5" rx="2.5" fill="${p.ink}" fill-opacity="${k <= i ? 0.95 : 0.28}"/>`;
@@ -262,25 +289,31 @@ export function storyText(rec: Rec, c: Card, i: number, total: number): string {
     s += b.svg;
     const when = tr.days > 1 ? `${fmtRange(fromIndex(tr.start, rec.year), fromIndex(tr.end, rec.year))}, ${tr.days} days` : `${WEEKDAYS[new Date(fromIndex(tr.start, rec.year)).getUTCDay()]}, ${fmtRange(fromIndex(tr.start, rec.year), fromIndex(tr.start, rec.year))}`;
     s += t(X, b.bottom + 74, when, { w: 'c', wt: 650, size: 40, ls: 0.01 }, p.ink);
-    s += para(tr.detail, b.bottom + 150).svg;
+    const d = para(tr.detail, b.bottom + 150); s += d.svg; bottom = d.bottom + 10;
   } else if (c.kind === 'recorded') {
     s += eyebrow('Recorded on');
-    const b = big(`${rec.lanes.length} ${rec.lanes.length === 1 ? 'app' : 'apps'}, ${rec.tracks.length} tracks`, 268, 2);
+    const b = big(`${rec.lanes.length} ${rec.lanes.length === 1 ? 'app' : 'apps'}, ${rec.tracks.length} tracks`, 268, 1);
     s += b.svg;
-    let y = b.bottom + 90;
-    for (const l of rec.lanes) {
-      s += `<rect x="${X}" y="${y - 22}" width="26" height="26" rx="13" fill="${l.color}"/>`;
-      s += t(X + 44, y, l.kind === 'whatsapp' ? `WhatsApp, ${l.name}` : l.name, { w: 'n', wt: 600, size: 34 }, p.ink);
-      s += t(1008, y, `${l.n.toLocaleString('en-US')} ${l.unit}`, { w: 'c', wt: 600, size: 32 }, p.ink, 'end', 'opacity="0.8"');
-      y += 54;
+    s += t(X, b.bottom + 66, 'One ring per app, one mark per day.', { w: 'n', wt: 450, size: 32 }, p.ink, 'start', 'opacity="0.8"');
+    // The list has to end above the needle, which rests at y 780.
+    let y = b.bottom + 140;
+    const room = 740 - y, gap = Math.max(42, Math.min(54, room / Math.max(1, rec.lanes.length - 1)));
+    const fits = Math.floor(room / gap) + 1;
+    const shown = rec.lanes.length > fits ? rec.lanes.slice(0, fits - 1) : rec.lanes;
+    const size = gap < 50 ? 30 : 34;
+    for (const l of shown) {
+      s += `<rect x="${X}" y="${y - size * 0.66}" width="${size * 0.76}" height="${size * 0.76}" rx="${size * 0.38}" fill="${l.color}"/>`;
+      s += t(X + 44, y, l.kind === 'whatsapp' ? `WhatsApp, ${l.name}` : l.name, { w: 'n', wt: 600, size }, p.ink);
+      s += t(1008, y, `${l.n.toLocaleString('en-US')} ${l.unit}`, { w: 'c', wt: 600, size: size - 2 }, p.ink, 'end', 'opacity="0.8"');
+      bottom = y; y += gap;
     }
-    s += para('Each ring on the record is one of these. Each mark is one day. Blank grooves are days the app did not record.', y + 30, 30, MAX, 450, 0.8).svg;
+    if (shown.length < rec.lanes.length) { s += t(X + 44, y, `and ${rec.lanes.length - shown.length} more`, { w: 'n', wt: 450, size }, p.ink, 'start', 'opacity="0.8"'); bottom = y; }
   } else if (c.kind === 'insights') {
     s += eyebrow('Across your apps');
     let y = 330;
     rec.insights.slice(0, 3).forEach((ins, k) => {
       const r = para(ins.text, y, k === 0 ? 50 : 38, MAX, k === 0 ? 650 : 480);
-      s += r.svg;
+      s += r.svg; bottom = r.bottom;
       y = r.bottom + (k === 0 ? 96 : 80);
     });
   } else if (c.kind === 'people') {
@@ -290,21 +323,23 @@ export function storyText(rec: Rec, c: Card, i: number, total: number): string {
       const f: F = { w: 'x', wt: 850, size: k === 0 ? 112 : 72 };
       s += t(X - 4, y, pp.name, f, p.ink);
       s += t(X, y + (k === 0 ? 50 : 40), pp.where.join(' and '), { w: 'c', wt: 600, size: 28, ls: 0.02 }, p.ink, 'start', 'opacity="0.75"');
+      bottom = y + (k === 0 ? 50 : 40);
       y += k === 0 ? 190 : 140;
     });
-    if (rec.partner) s += para(`Partner in crime: ${rec.partner.name}, the only name in both your messages and your meetings this often.`, Math.min(y + 10, 1040), 32, MAX, 450, 0.85).svg;
+    if (rec.partner) { const r = para(`Partner in crime: ${rec.partner.name}, the only name in both your messages and your meetings this often.`, y - 20, 32, MAX, 450, 0.85); s += r.svg; bottom = r.bottom; }
   } else if (c.kind === 'type') {
     s += eyebrow('The year, in a word or two');
     const b = big(rec.arche.title, 268, 2);
     s += b.svg;
     let y = para(rec.arche.line, b.bottom + 100, 44, MAX, 550).bottom;
-    for (const tr of rec.traits) { y += 90; s += t(X, y, tr.title, { w: 'x', wt: 800, size: 40 }, p.ink); s += para(tr.line, y + 52, 30, MAX, 450, 0.8).svg; y += 60; }
+    bottom = y;
+    for (const tr of rec.traits) { y += 90; s += t(X, y, tr.title, { w: 'x', wt: 800, size: 40 }, p.ink); const r = para(tr.line, y + 52, 30, MAX, 450, 0.8); s += r.svg; y = r.bottom; bottom = y; }
   } else if (c.kind === 'notes') {
     s += eyebrow('Liner notes');
     let y = 330;
-    for (const ln of rec.liner.slice(0, 11)) { const r = para(ln, y, 30, MAX, 450, 0.92); s += r.svg; y = r.bottom + 50; if (y > 1080) break; }
+    for (const ln of rec.liner.slice(0, 11)) { const r = para(ln, y, 30, MAX, 450, 0.92); s += r.svg; bottom = r.bottom; y = r.bottom + 50; if (y > 1240) break; }
   }
-  return s;
+  return { svg: s, bottom };
 }
 
 /** Full story card as a standalone SVG (for export and for the canvas). */
@@ -314,15 +349,18 @@ export function storyCard(rec: Rec, c: Card, i: number, total: number): string {
   if (c.kind === 'back') return backCover(rec, true);
   const rot = c.track ? rotFor(rec, (c.track.start + c.track.end) / 2) : rotFor(rec, rec.D * (i / total));
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><rect width="1080" height="1920" fill="${p.sleeve}"/>`;
+  const dy = sinkFor(rec, c, i, total);
+  s += `<g transform="translate(0 ${dy})">`;
   s += disc(rec, { ...DIAL, rot, hi: c.track ? { start: c.track.start, end: c.track.end, color: p.sticker } : null, months: true, label: 'plain' });
-  s += needle(rec);
+  s += needle(rec) + '</g>';
   s += storyText(rec, c, i, total);
   return s + '</svg>';
 }
 
 export function needle(rec: Rec): string {
   const y = DIAL.cy - DIAL.r;
-  return `<g><rect x="532" y="${y - 70}" width="16" height="92" rx="4" fill="${rec.palette.ink}"/><rect x="536" y="${y + 12}" width="8" height="18" rx="2" fill="${rec.palette.sticker}"/></g>`;
+  const p = rec.palette;
+  return `<g><rect x="534" y="${y - 100}" width="12" height="32" rx="4" fill="${p.ink}" opacity=".5"/><rect x="524" y="${y - 80}" width="32" height="66" rx="8" fill="${p.ink}"/><rect x="529" y="${y - 66}" width="22" height="6" rx="3" fill="${p.sticker}"/><path d="M532 ${y - 16} L548 ${y - 16} L540 ${y + 4} Z" fill="${p.sticker}"/></g>`;
 }
 
 export const DIAL_GEOM = DIAL;

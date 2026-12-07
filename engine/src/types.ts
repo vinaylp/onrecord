@@ -39,6 +39,7 @@ export interface Typed { label: string; value: string; from?: string }    // a r
 
 export interface Recall {                                                 // pasted from your own AI
   projects: { name: string; start: string; end: string }[];
+  places: Place[];
   milestones: Milestone[];
 }
 

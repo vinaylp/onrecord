@@ -39,7 +39,7 @@ export async function loadFiles(files: InFile[], tz: string, year: number): Prom
       }
       return;
     }
-    if (SKIP_EXT.test(base)) return;
+    if (SKIP_EXT.test(base)) { if (!zipName) skipped.push({ file: base, label: 'Not read', detail: 'Photos, media and documents are skipped without being opened.' }); return; }
     const text = decodeText(u8);
     const lower = base.toLowerCase();
 

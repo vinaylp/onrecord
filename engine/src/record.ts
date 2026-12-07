@@ -38,6 +38,7 @@ export const PALETTES: Record<string, Palette> = {
   sprint: { sleeve: '#D3EE4A', ink: '#121405', label: '#F3FFC4', sticker: '#FF5B2E', stickerInk: '#FFFFFF', paper: '#F6F8EC', rings: ['#F3FFC4', '#FF7A4D', '#FFFFFF', '#D3EE4A'] },
   steady: { sleeve: '#2D55F5', ink: '#F3F6FF', label: '#C8D4FF', sticker: '#FFE14D', stickerInk: '#14110A', paper: '#F2F4FA', rings: ['#C8D4FF', '#FFE14D', '#FFFFFF', '#7FA0FF'] },
   weekend: { sleeve: '#FF9DBF', ink: '#1C0A13', label: '#FFE2EC', sticker: '#2D55F5', stickerInk: '#FFFFFF', paper: '#FBF3F6', rings: ['#FFE2EC', '#7E95FF', '#FFFFFF', '#FF9DBF'] },
+  memory: { sleeve: '#2E3D52', ink: '#F1F4F8', label: '#DCE3EC', sticker: '#FF8A5B', stickerInk: '#1A0E08', paper: '#F2F4F7', rings: ['#DCE3EC', '#FF8A5B', '#FFFFFF', '#9DB4CF'] },
   day: { sleeve: '#C3C9D0', ink: '#111317', label: '#EEF1F4', sticker: '#FF5B2E', stickerInk: '#FFFFFF', paper: '#F3F4F5', rings: ['#EEF1F4', '#FF7A4D', '#FFFFFF', '#AEB7C2'] },
 };
 
@@ -100,6 +101,10 @@ export function buildRecord(inp: Inputs): Rec {
     const rec = recalledMs.has(m.date + m.label);
     cand.push({ kind: rec ? 'recalled' : 'milestone', title: m.label, start: a, end: a, days: 1, detail: rec ? 'Recalled by your AI, not counted.' : dayDetail(a, stats, 'That day: '), outline: rec, pri: rec ? 40 : 95 });
   }
+  for (const p of inp.recall?.places ?? []) {
+    const a = idx(p.start), b = idx(p.end);
+    cand.push({ kind: 'recalled', title: p.name, start: a, end: b, days: b - a + 1, detail: `${plural(b - a + 1, 'day')} away, as your AI remembers it. Not counted.`, outline: true, pri: 60 });
+  }
   for (const p of inp.recall?.projects ?? []) {
     const a = idx(p.start), b = idx(p.end);
     cand.push({ kind: 'recalled', title: p.name, start: a, end: b, days: b - a + 1, detail: 'Recalled by your AI, not counted.', outline: true, pri: 45 });
@@ -124,7 +129,7 @@ export function buildRecord(inp: Inputs): Rec {
       const st = top8[k], x = st.days[d] / usual[k];
       const rest = dayDetail(d, stats.filter(o => o !== st && (st.src.kind !== 'whatsapp' || o.src.kind !== 'whatsapp')), '');
       const head = `${label(st, true)}: ${noun(st.src.kind, st.days[d])}, ${times(x)} a usual day.`;
-      cand.push({ kind: 'single', title: fmtDayLong(fromIndex(d, year)), start: d, end: d, days: 1, detail: x >= 2 ? `${head} Also ${rest.charAt(0).toLowerCase()}${rest.slice(1)}` : dayDetail(d, stats, ''), pri: 90 });
+      cand.push({ kind: 'single', title: fmtDayLong(fromIndex(d, year)), start: d, end: d, days: 1, detail: x >= 2 ? (/nothing on record/i.test(rest) ? head : `${head} Also ${rest.charAt(0).toLowerCase()}${rest.slice(1)}`) : dayDetail(d, stats, ''), pri: 90 });
     }
   }
 
@@ -164,7 +169,8 @@ export function buildRecord(inp: Inputs): Rec {
 
   // ---------- findings across sources ----------
   const insights = findings(stats, lanes, inp, me, year, sw);
-  const sticker = insights[0]?.short ?? (lanes.length ? `${N(lanes.reduce((a, l) => a + l.n, 0))} things on record` : 'Sketched from memory');
+  const recalledN = (inp.recall?.projects.length ?? 0) + (inp.recall?.places.length ?? 0) + (inp.recall?.milestones.length ?? 0);
+  const sticker = insights[0]?.short ?? (lanes.length ? `${N(lanes.reduce((a, l) => a + l.n, 0))} things on record` : recalledN ? `${recalledN} things your AI remembered` : 'Sketched from memory');
 
   // ---------- people ----------
   const people = peopleOf(stats, me);
@@ -172,6 +178,10 @@ export function buildRecord(inp: Inputs): Rec {
 
   // ---------- the year's type ----------
   const traits = typeOf(stats, places, composite, covered, year);
+  if (!stats.length && !(traits[0].key === 'away' && traits[0].score >= 1)) {
+    for (let i = traits.length - 1; i >= 0; i--) if (traits[i].key === 'day') traits.splice(i, 1);
+    traits.unshift({ key: 'memory', title: 'From Memory', score: 2, line: 'Pressed from what you and your AI remember. Add an export and its ring gets counted.' });
+  }
   const arche = traits[0];
   const palette = PALETTES[arche.key] ?? PALETTES.day;
   lanes.forEach((l, i) => { l.color = palette.rings[i % palette.rings.length]; });

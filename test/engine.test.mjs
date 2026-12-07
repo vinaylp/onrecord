@@ -128,3 +128,24 @@ test('A WhatsApp .zip export is opened in memory; photos inside are skipped unre
   assert.equal(L.sources[0].events.length, 3);
   assert.equal(L.sources[0].events[2].tag, 'media');
 });
+
+test('No files: a record is pressed from memory, drawn in outline and never counted', () => {
+  const recall = E.parseRecall('{"projects":[{"name":"Thesis rewrite","start":"2026-02","end":"2026-05"}],"places":[{"name":"Kyoto","start":"2026-04-02","end":"2026-04-12"}],"milestones":[{"date":"2026-06-14","label":"Defended"}]}', 2026);
+  assert.equal(recall.places.length, 1);
+  assert.equal(recall.places[0].name, 'Kyoto');
+  const rec = E.buildRecord({ name: 'Dana', year: 2026, tz, sources: [], places: [{ name: 'Lisbon', start: '2026-09-03', end: '2026-09-09' }], milestones: [], typed: [], recall, asOf: Date.UTC(2026, 11, 6) });
+  assert.equal(rec.lanes.length, 0);
+  assert.equal(rec.arche.title, 'From Memory');
+  const kyoto = rec.tracks.find(t => t.title === 'Kyoto');
+  assert.ok(kyoto && kyoto.outline, 'a recalled place is outlined');
+  assert.match(kyoto.detail, /Not counted/);
+  const lisbon = rec.tracks.find(t => t.title === 'Lisbon');
+  assert.ok(lisbon && !lisbon.outline, 'a place you typed is your own');
+  assert.ok(!rec.traits.some(x => x.key === 'day'), 'no hour-of-day claims without timed data');
+});
+
+test('Photos dropped on their own are reported, not silently ignored', async () => {
+  const L = await E.loadFiles([{ name: 'IMG_0001.jpg', data: new Uint8Array([255, 216, 255, 224, 0, 0]) }], tz, 2026);
+  assert.equal(L.sources.length, 0);
+  assert.equal(L.skipped[0].file, 'IMG_0001.jpg');
+});

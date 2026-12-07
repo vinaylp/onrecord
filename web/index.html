@@ -58,20 +58,23 @@ label{font-weight:600;color:var(--ink);font-size:15px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,56px);row-gap:clamp(8px,2vw,24px);align-items:center}
 .hero h1{grid-column:1/-1;font-size:clamp(44px,7vw,104px);max-width:13ch}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
-.art{aspect-ratio:3/2;width:100%}
-.art svg{width:100%;height:100%;display:block;overflow:visible}
-.art .slide{transform-box:fill-box;transform-origin:center;transform:translateX(44%) rotate(0deg);animation:slide 1.6s cubic-bezier(.2,.7,.1,1) .25s both}
-@keyframes slide{from{transform:translateX(0) rotate(-120deg)}to{transform:translateX(44%) rotate(0deg)}}
+.art{aspect-ratio:3/2;width:100%;position:relative}
+.h-disc{position:absolute;left:4.667%;top:5%;width:60%;aspect-ratio:1;transform:translateX(0);transition:transform 1.7s cubic-bezier(.2,.75,.15,1)}
+.art.out .h-disc{transform:translateX(44%)}
+.art.out:hover .h-disc{transform:translateX(50%);transition-duration:.6s}
+.h-disc img{width:100%;height:100%;display:block;animation:spin 48s linear infinite}
+.h-sleeve{position:absolute;left:2.667%;top:4%;width:61.333%;aspect-ratio:1;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.22))}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{order:1}.hero>div:not(.art){order:2}}
 </style>
 <section class="band" id="top"><div class="wrap hero">
   <h1>Your year, pressed into one record.</h1>
   <div>
-    <p class="lede" style="margin-top:0">Bring the exports you already have: WhatsApp chats, ChatGPT and Claude, your calendar, Netflix, a card statement. On Record counts them on this device and presses one record of your year, with tracks, the people in it, and the stretches it could not see.</p>
+    <p class="lede" style="margin-top:0">Start with what you and your AI remember, then add the exports you already have: ChatGPT and Claude, your calendar, Netflix, Spotify, a WhatsApp chat. On Record presses one record of your year, with tracks, the people in it, and the stretches it could not see.</p>
     <div class="ctas"><a class="btn solid" href="#press">Make your record</a><button id="play-sample" type="button">Play the sample record</button></div>
-    <p class="small">Free and open source. Nothing you drop in is uploaded, and it keeps working with Wi-Fi off.</p>
+    <p class="small">Free and open source. Your files never leave this tab, and you can check: the page asks you to go offline before you drop anything.</p>
   </div>
-  <div class="art" id="hero-art" role="img" aria-label="A sample record sliding out of its sleeve. Each ring of grooves is one app, each mark one day."></div>
+  <div class="art" id="hero-art" role="img" aria-label="A sample record sliding out of its sleeve. Each ring of grooves is one app, each mark one day."><div class="h-disc"><img id="h-disc" alt=""></div><svg class="h-sleeve" id="h-sleeve" viewBox="0 0 920 920" aria-hidden="true"></svg></div>
 </div></section>
 
 <style>
@@ -87,63 +90,95 @@ label{font-weight:600;color:var(--ink);font-size:15px}
 </style>
 <section class="band" id="bring" style="background:var(--soft)"><div class="wrap">
   <h2>What to bring</h2>
-  <p class="lede" style="margin-top:14px">One file is enough to start. Each app you add gives the record another ring, and two or more let it compare them, which is where the surprises are.</p>
+  <p class="lede" style="margin-top:14px">Nothing, to start. Your first record can come from what you remember. Each export you add becomes a counted ring, and two or more let the record compare them, which is where the surprises are.</p>
   <div class="bring">
-    <div><h3>Ready in a minute</h3>
-      <div class="src"><b>WhatsApp chats</b><p>One export per chat, .txt or .zip. Try a family group, a close friend and one busy group.</p><details><summary>How</summary><ol><li>Open the chat.</li><li>iPhone: tap the chat name. Android: tap the three dots, then More.</li><li>Export chat, then Without media.</li></ol></details></div>
-      <div class="src"><b>Calendar</b><p>An .ics file, or Google Calendar's .zip of them. Repeating meetings are expanded date by date.</p><details><summary>How</summary><ol><li>Google Calendar on a computer: Settings, then Import and export, then Export.</li><li>Apple Calendar: File, Export, Export.</li></ol></details></div>
-      <div class="src"><b>Card or bank statement</b><p>A .csv from January to today. Only date, amount and description are read.</p><details><summary>How</summary><ol><li>Your bank's website, then activity or statements.</li><li>Choose a date range and download as CSV.</li></ol></details></div>
-      <div class="src"><b>Netflix</b><p>Your viewing history as a .csv.</p><details><summary>How</summary><ol><li>netflix.com, Account, then your profile.</li><li>Viewing activity, then Download all at the bottom.</li></ol></details></div>
-    </div>
-    <div><h3>Arrives by email</h3>
-      <div class="src"><b>ChatGPT</b><p>conversations.json, or the whole .zip. Conversation titles stay on your device and never appear on a card.</p><details><summary>How</summary><ol><li>ChatGPT, Settings, then Data controls.</li><li>Export data. A download link arrives by email.</li></ol></details></div>
-      <div class="src"><b>Claude</b><p>conversations.json, or the whole .zip.</p><details><summary>How</summary><ol><li>Claude, Settings, then Privacy.</li><li>Export data. A download link arrives by email.</li></ol></details></div>
-      <h3 style="margin-top:28px">Takes days</h3>
-      <div class="src"><b>Spotify</b><p>Account data takes about 5 days to arrive; extended history up to 30. If you cannot wait, type your Wrapped numbers in instead.</p><details><summary>How</summary><ol><li>spotify.com, Account, then Privacy settings.</li><li>Download your data. Drop in the StreamingHistory .json files when they come.</li></ol></details></div>
-    </div>
-    <div><h3>Typed by you</h3>
-      <div class="src"><b>Places</b><p>Trips with their dates. The record marks what changed while you were away.</p></div>
-      <div class="src"><b>Milestones</b><p>A move, a launch, a first day. Each becomes a track with what else happened that day.</p></div>
+    <div><h3>No files, start here</h3>
+      <div class="src"><b>Your AI's memory</b><p>Copy our prompt into ChatGPT, Claude or Grok and paste its answer back. It already knows your projects and trips. They are drawn in outline and marked as recalled.</p></div>
+      <div class="src"><b>Places and milestones</b><p>Trips with their dates, a move, a launch, a first day. Each becomes a track.</p></div>
       <div class="src"><b>Numbers from other recaps</b><p>Spotify minutes, a Duolingo streak. Shown on the record, marked as typed.</p></div>
-      <div class="src"><b>Your AI's memory, optional</b><p>Paste our prompt into ChatGPT, Claude or Grok and paste its answer back. Its projects are drawn in outline and never counted.</p></div>
+    </div>
+    <div><h3>Exports that say little about you</h3>
+      <div class="src"><b>Netflix</b><p>Viewing history as a .csv. Titles and dates only.</p><details><summary>How</summary><ol><li>netflix.com, Account, then your profile.</li><li>Viewing activity, then Download all at the bottom.</li></ol></details></div>
+      <div class="src"><b>Calendar</b><p>An .ics file, or Google Calendar's .zip. Repeating meetings are expanded date by date.</p><details><summary>How</summary><ol><li>Google Calendar on a computer: Settings, then Import and export, then Export.</li><li>Apple Calendar: File, Export, Export.</li></ol></details></div>
+      <div class="src"><b>ChatGPT and Claude</b><p>conversations.json, or the export .zip. Only dates and times are counted; conversation titles never appear on a card.</p><details><summary>How</summary><ol><li>ChatGPT: Settings, Data controls, Export data. Claude: Settings, Privacy, Export data.</li><li>A download link arrives by email.</li></ol></details></div>
+      <div class="src"><b>Spotify</b><p>Account data takes about 5 days to arrive; extended history up to 30. Type in your Wrapped numbers if you cannot wait.</p><details><summary>How</summary><ol><li>spotify.com, Account, then Privacy settings.</li><li>Download your data, then drop in the StreamingHistory .json files.</li></ol></details></div>
+    </div>
+    <div><h3>Personal, if you want</h3>
+      <div class="src"><b>A WhatsApp chat</b><p>One chat at a time, as .txt or .zip, without media. Messages are counted by date, time and sender; their words are never read into the record. Other people's names become initials in anything you save.</p><details><summary>How</summary><ol><li>Open the chat.</li><li>iPhone: tap the chat name. Android: tap the three dots, then More.</li><li>Export chat, then Without media.</li></ol></details></div>
     </div>
   </div>
 </div></section>
 
 <style>
-.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:240px;border:2px dashed var(--ink);border-radius:18px;padding:28px;cursor:pointer;background:var(--bg)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.step>h3{font-size:22px;font-stretch:115%;margin-bottom:6px}
+.step>h3 span{font-size:15px;font-weight:500;color:var(--muted);font-stretch:100%}
+.ritual{border:1.5px solid var(--ink);border-radius:18px;padding:18px 20px;margin:14px 0}
+.net{display:flex;gap:12px;align-items:flex-start}
+.net i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px;background:#d33}
+.net.off i{background:#1a9a52}
+.net b{display:block;color:var(--ink);font-size:18px}
+.net p{margin:2px 0 0;font-size:15px}
+.counter{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.counter b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.counter ul{flex-basis:100%;margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.linkish{border:0;padding:0;min-height:0;font-size:15px;text-decoration:underline;font-weight:600;background:none}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:200px;border:2px dashed var(--ink);border-radius:18px;padding:24px;cursor:pointer;background:var(--bg)}
 .drop.over{background:var(--soft);border-style:solid}
-.drop b{font-size:22px;color:var(--ink);font-stretch:110%}
-.found{list-style:none;padding:0;margin:18px 0 0}
+.drop.locked{opacity:.45;cursor:not-allowed;border-color:var(--muted)}
+.drop b{font-size:21px;color:var(--ink);font-stretch:110%}
+.found{list-style:none;padding:0;margin:14px 0 0}
 .found li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.found li span:last-child{color:var(--muted);white-space:nowrap}
+.found li span:last-child{color:var(--muted);text-align:right}
 .found li.bad span:first-child{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{min-height:40px;padding:6px 14px;font-size:15px;border-width:1.5px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.field{display:grid;gap:6px;margin-top:18px}
+.field{display:grid;gap:6px;margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
 .rows{display:grid;gap:8px;margin-top:8px}
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.35fr) minmax(0,1.35fr) 44px;gap:8px;align-items:center}
-.row.two{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 44px}
+.row.two-c{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 44px}
 .row.three{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr) 44px}
 .x{min-height:44px;width:44px;padding:0;justify-content:center;border-width:1.5px;font-size:20px}
 .add{min-height:40px;padding:6px 14px;font-size:15px;border-width:1.5px;margin-top:8px}
-.group{padding:18px 0;border-top:1.5px solid var(--line)}
-.group:first-child{border-top:0;padding-top:0}
+.group{padding:16px 0;border-top:1.5px solid var(--line)}
+.ai{background:var(--soft);border-radius:18px;padding:16px 18px;margin-top:16px}
+.ai ol{padding-left:20px;font-size:15px;margin:8px 0}
+.go{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px;padding-top:24px;border-top:1.5px solid var(--ink)}
 .status{min-height:24px;margin-top:12px;font-size:15px;color:var(--ink)}
-@media(max-width:860px){.press{grid-template-columns:minmax(0,1fr)}.row,.row.two,.row.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.row>:first-child,.row.three>:first-child{grid-column:1/-1}}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.row,.row.two-c,.row.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.row>:first-child,.row.three>:first-child{grid-column:1/-1}}
 </style>
 <section class="band" id="press"><div class="wrap">
   <h2>Make your record</h2>
-  <p class="lede" style="margin-top:14px">Files are read inside this tab. Nothing is sent anywhere, so it is safe to drop in a bank statement.</p>
-  <div class="press">
-    <div>
-      <label class="drop" id="drop" for="file">
-        <b>Drop your files here</b>
-        <span>or click to choose them. ZIP exports are fine; photos inside them are skipped unread.</span>
-        <input id="file" type="file" multiple hidden accept=".txt,.zip,.json,.csv,.ics">
+  <p class="lede" style="margin-top:14px">Start from memory: two minutes, no files. Then, if you want the numbers counted, add exports one ring at a time.</p>
+  <div class="steps">
+    <div class="step">
+      <h3>1. Start from memory</h3>
+      <div class="two"><div class="field"><label for="name">Name on the cover</label><input id="name" autocomplete="name" placeholder="Your first name and an initial"></div><div class="field"><label for="year">Year</label><select id="year"><option>2026</option><option>2025</option></select></div></div>
+      <div class="ai">
+        <b style="color:var(--ink)">Ask your own AI what it remembers</b>
+        <ol><li>Copy the prompt.</li><li>Paste it into ChatGPT, Claude or Grok, where your year already lives.</li><li>Paste its whole answer below.</li></ol>
+        <button class="add" type="button" id="copy-prompt">Copy the prompt</button>
+        <div class="field"><label for="recall">Your AI's answer</label><textarea id="recall" placeholder="Paste the answer, JSON and all"></textarea></div>
+        <p class="small" id="recall-status" style="margin:6px 0 0">What it recalls is drawn in outline and marked as recalled. It is never counted.</p>
+      </div>
+      <div class="group" style="margin-top:12px"><label>Places</label><div class="rows" id="places"></div><button class="add" type="button" data-add="places">Add a place</button></div>
+      <div class="group"><label>Milestones</label><div class="rows" id="milestones"></div><button class="add" type="button" data-add="milestones">Add a milestone</button></div>
+      <div class="group"><label>Numbers from other recaps</label><div class="rows" id="typed"></div><button class="add" type="button" data-add="typed">Add a number</button></div>
+    </div>
+    <div class="step">
+      <h3>2. Add rings from your exports <span>optional</span></h3>
+      <div class="ritual">
+        <div class="net" id="net"><i aria-hidden="true"></i><div><b id="net-title">Go offline before you drop anything</b><p id="net-text">Turn off Wi-Fi, or turn on airplane mode on a phone. This page is already loaded and works without a connection, so once you are offline nothing you drop can leave this tab.</p></div></div>
+        <div class="counter"><span>Requests this page has made since it opened:</span><b id="req-count" aria-live="polite">0</b><button type="button" class="linkish" id="req-show" hidden>Show them</button><ul id="req-list" hidden></ul></div>
+      </div>
+      <label class="drop locked" id="drop" for="file">
+        <b id="drop-title">Go offline to drop files here</b>
+        <span id="drop-text">.txt, .zip, .json, .csv and .ics. ZIP exports are fine; photos inside them are skipped unread.</span>
+        <input id="file" type="file" multiple hidden disabled accept=".txt,.zip,.json,.csv,.ics">
       </label>
+      <p style="margin:10px 0 0"><button type="button" class="linkish" id="skip-offline">Drop without going offline</button></p>
       <ul class="found" id="found" aria-live="polite"></ul>
       <div class="field" id="me-wrap" hidden>
         <label id="me-label">Which name is you in WhatsApp?</label>
@@ -151,31 +186,29 @@ label{font-weight:600;color:var(--ink);font-size:15px}
         <p class="small" style="margin:4px 0 0">Used to count the messages you sent and to keep you out of the people of your year.</p>
       </div>
     </div>
-    <div>
-      <div class="group">
-        <div class="field" style="margin-top:0"><label for="name">Name on the cover</label><input id="name" autocomplete="name" placeholder="Your first name and an initial"></div>
-        <div class="field"><label for="year">Year</label><select id="year"><option>2026</option><option>2025</option></select></div>
-      </div>
-      <div class="group"><label>Places</label><div class="rows" id="places"></div><button class="add" type="button" data-add="places">Add a place</button></div>
-      <div class="group"><label>Milestones</label><div class="rows" id="milestones"></div><button class="add" type="button" data-add="milestones">Add a milestone</button></div>
-      <div class="group"><label>Numbers from other recaps</label><div class="rows" id="typed"></div><button class="add" type="button" data-add="typed">Add a number</button></div>
-      <details class="group"><summary style="cursor:pointer;font-weight:650;color:var(--ink);min-height:40px;display:flex;align-items:center">Optional: let your own AI add projects</summary>
-        <ol style="padding-left:20px;font-size:15px"><li>Copy the prompt.</li><li>Paste it into ChatGPT, Claude or Grok.</li><li>Paste its whole answer below.</li></ol>
-        <button class="add" type="button" id="copy-prompt">Copy the prompt</button>
-        <div class="field"><label for="recall">Your AI's answer</label><textarea id="recall" placeholder="Paste the answer, JSON and all"></textarea></div>
-        <p class="small" id="recall-status">Recalled projects are drawn in outline and marked as recalled. They are never counted.</p>
-      </details>
-      <div style="margin-top:20px"><button class="solid" id="press-btn" type="button" disabled>Press the record</button></div>
-      <p class="status" id="press-status" aria-live="polite"></p>
-    </div>
   </div>
+  <div class="go"><button class="solid" id="press-btn" type="button" disabled>Press the record</button><span class="status" id="press-status" aria-live="polite" style="margin:0">Add one memory, place or file to press.</span></div>
 </div></section>
 
 <style>
 .player{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
-.stage{position:relative;height:min(82vh,860px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0f0f11;cursor:pointer;touch-action:manipulation;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#spin{transform-origin:540px 1560px;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.stage{position:relative;height:min(82vh,860px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0f0f11;cursor:pointer;touch-action:manipulation;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);perspective:1800px}
+.stage>*{position:absolute}
+#bg{inset:0}
+.dial{left:-13.889%;top:45.3125%;width:127.778%;aspect-ratio:1;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+#dial{position:absolute;inset:0;will-change:transform}
+#dial>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sink{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+#over,#flat{inset:0;width:100%;height:100%;display:block}
+#flat.flip{animation:flip .6s cubic-bezier(.2,.75,.2,1) both;transform-origin:50% 50%}
+@media(prefers-reduced-motion:reduce){.dial,#sink,#needle,#txt,#readout{transition:none!important}.h-disc{transition:none}.h-disc img{animation:none}}
+@keyframes flip{from{transform:rotateY(-80deg) scale(.92);opacity:.2}to{transform:none;opacity:1}}
+#needle{transition:transform .17s ease-out}
+#needle.up{transform:translateY(-38px)}
+#needle.land{transition:transform .34s cubic-bezier(.34,1.7,.5,1)}
+#txt{transition:opacity .14s ease-out}
+#txt.out{opacity:0}
+#readout{transition:opacity .2s}
 .nav{display:flex;align-items:center;gap:12px;margin-top:14px;justify-content:space-between}
 .nav span{font-size:15px;color:var(--muted)}
 .side h3{margin-bottom:10px}
@@ -194,7 +227,9 @@ label{font-weight:600;color:var(--ink);font-size:15px}
   <div class="player">
     <div>
       <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="record player" aria-label="Your record, one card at a time. Use the left and right arrow keys.">
-        <svg id="scene" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+        <div id="bg"></div>
+        <div class="dial" id="dialpos"><div id="dial"><img id="d-blank" alt=""><img id="d-full" alt=""><svg id="wedge" viewBox="0 0 1380 1380" aria-hidden="true"></svg></div></div>
+        <svg id="over" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
         <svg id="flat" viewBox="0 0 1080 1920" aria-hidden="true" hidden></svg>
       </div>
       <div class="nav"><button type="button" id="prev">Previous</button><span id="count" aria-live="polite"></span><button type="button" class="solid" id="next">Next</button></div>
@@ -231,7 +266,7 @@ label{font-weight:600;color:var(--ink);font-size:15px}
 <section class="band" id="check"><div class="wrap">
   <h2>Check it yourself</h2>
   <div class="trust">
-    <div><b>Nothing leaves the tab</b><p>The page sends no requests. The offline file carries a security policy, connect-src 'none', that makes the browser refuse any it tried.</p></div>
+    <div><b>Nothing leaves the tab</b><p>The page sends no requests, and the counter above Make your record shows every one it ever makes. The offline file carries a security policy, connect-src 'none', that makes the browser refuse any it tried.</p></div>
     <div><b>It runs with Wi-Fi off</b><p>Save the single file below, turn off Wi-Fi, and open it. Everything, fonts included, is inside it.</p></div>
     <div><b>Same files, same record</b><p>Every number comes from fixed rules you can read on GitHub. No model writes anything, unless you paste in your own AI's answer, which is drawn in outline.</p></div>
   </div>
