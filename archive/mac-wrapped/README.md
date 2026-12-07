@@ -1,14 +1,15 @@
 # Mac Wrapped 2026 🌙
 
+> Archived. This is the Mac Screen Time year in review the repo started as, kept as it was. It is not maintained; On Record, at the top of this repo, replaced it.
+
 > Your Mac usage, beautifully wrapped. 100% local, 9 slides, 12 themes.
 
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](../../LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](https://www.apple.com/macos/)
 
 Transform your Mac Screen Time data into beautiful, shareable moments. All processing happens locally on your Mac—your data never leaves your computer.
 
-![Mac Wrapped Demo](demo.png)
 
 ## ✨ What Makes This 10x Better
 
@@ -71,7 +72,7 @@ Transform your Mac Screen Time data into beautiful, shareable moments. All proce
 
 **1. Download the script**
 ```bash
-curl -O https://raw.githubusercontent.com/vinaylp/wrapped-2026/main/mac_wrapped.py
+curl -O https://raw.githubusercontent.com/vinaylp/onrecord/main/archive/mac-wrapped/mac_wrapped.py
 ```
 
 **2. Grant Full Disk Access**
@@ -191,12 +192,11 @@ Reads from macOS Screen Time database: `~/Library/Application Support/Knowledge/
 
 ### File Structure
 ```
-wrapped-2026/
+onrecord/archive/mac-wrapped/
 ├── mac_wrapped.py          # Main script (1900+ lines)
 ├── index.html              # Landing page
 ├── README.md               # This file
-├── LICENSE                 # MIT License
-└── demo.png               # Demo screenshot
+└── ../../LICENSE          # MIT License
 ```
 
 ### How It Works
@@ -232,7 +232,7 @@ wrapped-2026/
 All code is open source on GitHub. Audit it yourself:
 ```bash
 # Review the code before running
-curl https://raw.githubusercontent.com/vinaylp/wrapped-2026/main/mac_wrapped.py | less
+curl https://raw.githubusercontent.com/vinaylp/onrecord/main/archive/mac-wrapped/mac_wrapped.py | less
 ```
 
 ## 🤔 FAQ
@@ -260,7 +260,7 @@ Click "Save" on any slide to download as PNG. Perfect for Instagram, Twitter, et
 
 ## 📝 License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+MIT License - see [LICENSE](../../LICENSE) file for details.
 
 ## 💚 Credits
 

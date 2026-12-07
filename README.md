@@ -72,10 +72,11 @@ npm run sample   # writes the sample year's files to fixtures/sample
 | `test/`, `fixtures/` | Tests and small fixture files |
 | `prompts/` | The recall prompt and the facts preface |
 | `archive/python-prototype/` | The first engine, kept for reference |
+| `archive/mac-wrapped/` | The Mac Screen Time year in review this repo started as |
 
 ## Also in this repo
 
-`mac_wrapped.py` is the original Mac Screen Time year in review this repo started as. Its documentation is in [docs/mac-wrapped.md](docs/mac-wrapped.md); it still runs with `python3 mac_wrapped.py`.
+[`archive/mac-wrapped/`](archive/mac-wrapped/) holds the original Mac Screen Time year in review this repo started as, under its old name, wrapped-2026. It is archived and still runs with `python3 archive/mac-wrapped/mac_wrapped.py`.
 
 ## License
 
