@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "On Record",
+  "version": "0.1.0",
+  "description": "Your year, pressed into one record from the exports you already have. Runs on your device; nothing is uploaded.",
+  "action": { "default_title": "Open On Record", "default_icon": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" } },
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "background": { "service_worker": "background.js" },
+  "permissions": []
+}
