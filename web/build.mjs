@@ -19,6 +19,9 @@ const page = (b, csp) => tpl.replace('__BUILD__', b).replace('__CSP__', csp).rep
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'index.html'), page('web', ''));
 fs.writeFileSync(path.join(root, 'dist', 'onrecord.html'), page('offline', CSP));
+// For self-hosting next to onrecord.html: the same policy, except the page may fetch its own offline file.
+fs.mkdirSync(path.join(root, 'dist', 'site'), { recursive: true });
+fs.writeFileSync(path.join(root, 'dist', 'site', 'index.html'), page('web', CSP.replace("connect-src 'none'", "connect-src 'self'")));
 for (const f of ['index.html', 'onrecord.html']) console.log(f, (fs.statSync(path.join(root, 'dist', f)).size / 1024).toFixed(0) + ' KB');
 
 // The extension's pages may not run inline scripts, so its copy loads the same code from app.js.

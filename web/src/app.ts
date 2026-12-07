@@ -273,7 +273,8 @@ import { save, png, capsule, recordFile, factsForAI, redact, fileBase } from './
   if (offline) { getOffline.textContent = 'Already on this device'; (getOffline as HTMLButtonElement).disabled = true; }
   getOffline.addEventListener('click', async () => {
     try {
-      const res = await fetch('onrecord.html');
+      const base = location.origin + location.pathname.replace(/\/?(index\.html)?$/, '/');
+      const res = await fetch(new URL('onrecord.html', base).href);
       if (!res.ok) throw new Error(String(res.status));
       $('#o-status').textContent = await save('on-record.html', await res.blob());
     } catch {
