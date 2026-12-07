@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-build="__BUILD__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+__CSP__
+<title>On Record</title>
+<meta name="description" content="Your year, pressed into one record, from the exports you already have. Runs on your device. Nothing is uploaded.">
+<style>
+/* VOICE: plain, specific, a little dry, like good liner notes.
+   IDEA: a record you slide out of its sleeve. The year is the record; each app is a ring of grooves.
+   PICTURE: the sample record leaving its sleeve, then the record itself, playable card by card.
+   COLOUR and TYPE: white walls, black vinyl, one sleeve colour from the record; Archivo in three widths.
+   LAYOUT: one column of bands; the player and its exports side by side above 960px, stacked below. */
+</style><style id="font-css">__FONT_CSS__</style><style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#000000,#ffffff);--body:light-dark(#2b2b2b,#dadada);--muted:light-dark(#5f5f5f,#a3a3a8);--line:light-dark(#e3e3e3,#2a2a2e);--soft:light-dark(#f3f3f1,#18181b);--sleeve:#1E2A6E;--label:#C9BFFF;--sticker:#FFE14D;--focus:light-dark(#1E2A6E,#C9BFFF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);font-stretch:125%;font-weight:850;line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:20px;font-stretch:100%;font-weight:700;letter-spacing:0}
+a{color:var(--ink);text-underline-offset:3px}
+button,.btn{font:inherit;font-weight:650;font-size:16px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button.solid,.btn.solid{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+label{font-weight:600;color:var(--ink);font-size:15px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.small{font-size:14px;color:var(--muted)}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--body);max-width:62ch}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);max-width:none}
+.mark{font-stretch:125%;font-weight:850;font-size:20px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
+.mark i{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,var(--label) 0 28%,#0f0f11 29% 100%);display:inline-block}
+@media(max-width:600px){.top nav a:not(.keep){display:none}}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.top nav a{text-decoration:none;color:var(--body)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top"><i aria-hidden="true"></i>On Record</a>
+  <nav aria-label="Sections"><a href="#bring">What to bring</a><a class="keep" href="#press">Make yours</a><a href="#check">Check it yourself</a><a href="https://github.com/vinaylp/wrapped-2026">GitHub</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,56px);row-gap:clamp(8px,2vw,24px);align-items:center}
+.hero h1{grid-column:1/-1;font-size:clamp(44px,7vw,104px);max-width:13ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.art{aspect-ratio:3/2;width:100%}
+.art svg{width:100%;height:100%;display:block;overflow:visible}
+.art .slide{transform-box:fill-box;transform-origin:center;transform:translateX(44%) rotate(0deg);animation:slide 1.6s cubic-bezier(.2,.7,.1,1) .25s both}
+@keyframes slide{from{transform:translateX(0) rotate(-120deg)}to{transform:translateX(44%) rotate(0deg)}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{order:1}.hero>div:not(.art){order:2}}
+</style>
+<section class="band" id="top"><div class="wrap hero">
+  <h1>Your year, pressed into one record.</h1>
+  <div>
+    <p class="lede" style="margin-top:0">Bring the exports you already have: WhatsApp chats, ChatGPT and Claude, your calendar, Netflix, a card statement. On Record counts them on this device and presses one record of your year, with tracks, the people in it, and the stretches it could not see.</p>
+    <div class="ctas"><a class="btn solid" href="#press">Make your record</a><button id="play-sample" type="button">Play the sample record</button></div>
+    <p class="small">Free and open source. Nothing you drop in is uploaded, and it keeps working with Wi-Fi off.</p>
+  </div>
+  <div class="art" id="hero-art" role="img" aria-label="A sample record sliding out of its sleeve. Each ring of grooves is one app, each mark one day."></div>
+</div></section>
+
+<style>
+.bring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.bring h3{font-size:15px;font-stretch:75%;font-weight:700;text-transform:none;color:var(--muted);letter-spacing:.02em;margin-bottom:10px}
+.src{padding:16px 0;border-top:1.5px solid var(--ink)}
+.src b{color:var(--ink);font-size:18px}
+.src p{margin:4px 0 0;font-size:15px}
+.src details{margin-top:6px;font-size:15px}
+.src summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px;display:flex;align-items:center}
+.src ol{margin:6px 0 0;padding-left:20px}
+@media(max-width:860px){.bring{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bring" style="background:var(--soft)"><div class="wrap">
+  <h2>What to bring</h2>
+  <p class="lede" style="margin-top:14px">One file is enough to start. Each app you add gives the record another ring, and two or more let it compare them, which is where the surprises are.</p>
+  <div class="bring">
+    <div><h3>Ready in a minute</h3>
+      <div class="src"><b>WhatsApp chats</b><p>One export per chat, .txt or .zip. Try a family group, a close friend and one busy group.</p><details><summary>How</summary><ol><li>Open the chat.</li><li>iPhone: tap the chat name. Android: tap the three dots, then More.</li><li>Export chat, then Without media.</li></ol></details></div>
+      <div class="src"><b>Calendar</b><p>An .ics file, or Google Calendar's .zip of them. Repeating meetings are expanded date by date.</p><details><summary>How</summary><ol><li>Google Calendar on a computer: Settings, then Import and export, then Export.</li><li>Apple Calendar: File, Export, Export.</li></ol></details></div>
+      <div class="src"><b>Card or bank statement</b><p>A .csv from January to today. Only date, amount and description are read.</p><details><summary>How</summary><ol><li>Your bank's website, then activity or statements.</li><li>Choose a date range and download as CSV.</li></ol></details></div>
+      <div class="src"><b>Netflix</b><p>Your viewing history as a .csv.</p><details><summary>How</summary><ol><li>netflix.com, Account, then your profile.</li><li>Viewing activity, then Download all at the bottom.</li></ol></details></div>
+    </div>
+    <div><h3>Arrives by email</h3>
+      <div class="src"><b>ChatGPT</b><p>conversations.json, or the whole .zip. Conversation titles stay on your device and never appear on a card.</p><details><summary>How</summary><ol><li>ChatGPT, Settings, then Data controls.</li><li>Export data. A download link arrives by email.</li></ol></details></div>
+      <div class="src"><b>Claude</b><p>conversations.json, or the whole .zip.</p><details><summary>How</summary><ol><li>Claude, Settings, then Privacy.</li><li>Export data. A download link arrives by email.</li></ol></details></div>
+      <h3 style="margin-top:28px">Takes days</h3>
+      <div class="src"><b>Spotify</b><p>Account data takes about 5 days to arrive; extended history up to 30. If you cannot wait, type your Wrapped numbers in instead.</p><details><summary>How</summary><ol><li>spotify.com, Account, then Privacy settings.</li><li>Download your data. Drop in the StreamingHistory .json files when they come.</li></ol></details></div>
+    </div>
+    <div><h3>Typed by you</h3>
+      <div class="src"><b>Places</b><p>Trips with their dates. The record marks what changed while you were away.</p></div>
+      <div class="src"><b>Milestones</b><p>A move, a launch, a first day. Each becomes a track with what else happened that day.</p></div>
+      <div class="src"><b>Numbers from other recaps</b><p>Spotify minutes, a Duolingo streak. Shown on the record, marked as typed.</p></div>
+      <div class="src"><b>Your AI's memory, optional</b><p>Paste our prompt into ChatGPT, Claude or Grok and paste its answer back. Its projects are drawn in outline and never counted.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.press{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:240px;border:2px dashed var(--ink);border-radius:18px;padding:28px;cursor:pointer;background:var(--bg)}
+.drop.over{background:var(--soft);border-style:solid}
+.drop b{font-size:22px;color:var(--ink);font-stretch:110%}
+.found{list-style:none;padding:0;margin:18px 0 0}
+.found li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.found li span:last-child{color:var(--muted);white-space:nowrap}
+.found li.bad span:first-child{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:40px;padding:6px 14px;font-size:15px;border-width:1.5px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.field{display:grid;gap:6px;margin-top:18px}
+.rows{display:grid;gap:8px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr) 44px;gap:8px;align-items:center}
+.row.two{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 44px}
+.row.three{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr) 44px}
+.x{min-height:44px;width:44px;padding:0;justify-content:center;border-width:1.5px;font-size:20px}
+.add{min-height:40px;padding:6px 14px;font-size:15px;border-width:1.5px;margin-top:8px}
+.group{padding:18px 0;border-top:1.5px solid var(--line)}
+.group:first-child{border-top:0;padding-top:0}
+.status{min-height:24px;margin-top:12px;font-size:15px;color:var(--ink)}
+@media(max-width:860px){.press{grid-template-columns:minmax(0,1fr)}.row,.row.two,.row.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.row>:first-child,.row.three>:first-child{grid-column:1/-1}}
+</style>
+<section class="band" id="press"><div class="wrap">
+  <h2>Make your record</h2>
+  <p class="lede" style="margin-top:14px">Files are read inside this tab. Nothing is sent anywhere, so it is safe to drop in a bank statement.</p>
+  <div class="press">
+    <div>
+      <label class="drop" id="drop" for="file">
+        <b>Drop your files here</b>
+        <span>or click to choose them. ZIP exports are fine; photos inside them are skipped unread.</span>
+        <input id="file" type="file" multiple hidden accept=".txt,.zip,.json,.csv,.ics">
+      </label>
+      <ul class="found" id="found" aria-live="polite"></ul>
+      <div class="field" id="me-wrap" hidden>
+        <label id="me-label">Which name is you in WhatsApp?</label>
+        <div class="chips" id="me" role="group" aria-labelledby="me-label"></div>
+        <p class="small" style="margin:4px 0 0">Used to count the messages you sent and to keep you out of the people of your year.</p>
+      </div>
+    </div>
+    <div>
+      <div class="group">
+        <div class="field" style="margin-top:0"><label for="name">Name on the cover</label><input id="name" autocomplete="name" placeholder="Your first name and an initial"></div>
+        <div class="field"><label for="year">Year</label><select id="year"><option>2026</option><option>2025</option></select></div>
+      </div>
+      <div class="group"><label>Places</label><div class="rows" id="places"></div><button class="add" type="button" data-add="places">Add a place</button></div>
+      <div class="group"><label>Milestones</label><div class="rows" id="milestones"></div><button class="add" type="button" data-add="milestones">Add a milestone</button></div>
+      <div class="group"><label>Numbers from other recaps</label><div class="rows" id="typed"></div><button class="add" type="button" data-add="typed">Add a number</button></div>
+      <details class="group"><summary style="cursor:pointer;font-weight:650;color:var(--ink);min-height:40px;display:flex;align-items:center">Optional: let your own AI add projects</summary>
+        <ol style="padding-left:20px;font-size:15px"><li>Copy the prompt.</li><li>Paste it into ChatGPT, Claude or Grok.</li><li>Paste its whole answer below.</li></ol>
+        <button class="add" type="button" id="copy-prompt">Copy the prompt</button>
+        <div class="field"><label for="recall">Your AI's answer</label><textarea id="recall" placeholder="Paste the answer, JSON and all"></textarea></div>
+        <p class="small" id="recall-status">Recalled projects are drawn in outline and marked as recalled. They are never counted.</p>
+      </details>
+      <div style="margin-top:20px"><button class="solid" id="press-btn" type="button" disabled>Press the record</button></div>
+      <p class="status" id="press-status" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.player{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.stage{position:relative;height:min(82vh,860px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0f0f11;cursor:pointer;touch-action:manipulation;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#spin{transform-origin:540px 1560px;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.nav{display:flex;align-items:center;gap:12px;margin-top:14px;justify-content:space-between}
+.nav span{font-size:15px;color:var(--muted)}
+.side h3{margin-bottom:10px}
+.exports{display:grid;gap:10px;margin:14px 0 20px}
+.exports button{justify-content:space-between;width:100%;border-width:1.5px}
+.exports button small{font-weight:500;color:var(--muted);font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.check input{width:22px;min-height:22px;height:22px;margin-top:2px;accent-color:var(--ink)}
+.facts{display:grid;gap:8px;margin-top:20px}
+.banner{display:inline-block;margin-top:10px;font-size:14px;color:var(--muted)}
+@media(max-width:960px){.player{grid-template-columns:minmax(0,1fr)}.stage{height:auto;width:100%;max-width:440px;margin:0 auto}}
+</style>
+<section class="band" id="record" hidden style="background:var(--soft)"><div class="wrap">
+  <h2 id="rec-title">Your record</h2>
+  <p class="banner" id="rec-sub"></p>
+  <div class="player">
+    <div>
+      <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="record player" aria-label="Your record, one card at a time. Use the left and right arrow keys.">
+        <svg id="scene" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+        <svg id="flat" viewBox="0 0 1080 1920" aria-hidden="true" hidden></svg>
+      </div>
+      <div class="nav"><button type="button" id="prev">Previous</button><span id="count" aria-live="polite"></span><button type="button" class="solid" id="next">Next</button></div>
+      <p class="small" id="card-text" style="max-width:440px"></p>
+    </div>
+    <div class="side">
+      <h3>Take it with you</h3>
+      <p class="small" style="margin:0">Images are made in this tab at full size.</p>
+      <div class="exports">
+        <button type="button" data-x="cover">Square cover <small>PNG, 1080 × 1080</small></button>
+        <button type="button" data-x="card">This card <small>PNG, 1080 × 1920</small></button>
+        <button type="button" data-x="back">Back cover <small>PNG, 1080 × 1920</small></button>
+        <button type="button" data-x="poster">Poster <small>PNG, A3 at 300 dpi</small></button>
+        <button type="button" data-x="ics">Time capsule <small>.ics, Dec 1 next year</small></button>
+        <button type="button" data-x="json">Record file <small>.json, to compare next year</small></button>
+      </div>
+      <label class="check"><input type="checkbox" id="names"> Show other people's names in saved images and files. Off, they become initials.</label>
+      <div class="facts">
+        <button type="button" id="copy-facts" class="solid">Copy facts for your AI</button>
+        <p class="small" style="margin:0">Paste them into ChatGPT or Claude to write your year-in-review post. The numbers are counted, so it has nothing to invent.</p>
+      </div>
+      <p class="status" id="x-status" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.trust div{border-top:1.5px solid var(--ink);padding-top:14px}
+.trust b{display:block;color:var(--ink);font-size:20px;font-stretch:110%;margin-bottom:6px}
+.trust p{margin:0;font-size:16px}
+@media(max-width:860px){.trust{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="check"><div class="wrap">
+  <h2>Check it yourself</h2>
+  <div class="trust">
+    <div><b>Nothing leaves the tab</b><p>The page sends no requests. The offline file carries a security policy, connect-src 'none', that makes the browser refuse any it tried.</p></div>
+    <div><b>It runs with Wi-Fi off</b><p>Save the single file below, turn off Wi-Fi, and open it. Everything, fonts included, is inside it.</p></div>
+    <div><b>Same files, same record</b><p>Every number comes from fixed rules you can read on GitHub. No model writes anything, unless you paste in your own AI's answer, which is drawn in outline.</p></div>
+  </div>
+  <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><button type="button" id="get-offline">Save the offline file</button><a class="btn" href="https://github.com/vinaylp/wrapped-2026">Read the code</a></p>
+  <p class="status" id="o-status" aria-live="polite"></p>
+</div></section>
+
+<footer class="band" style="padding-top:20px;border-top:1px solid var(--line)"><div class="wrap small">On Record is open source under the MIT license. Type is Archivo, under the SIL Open Font License. Not affiliated with any app it reads.</div></footer>
+
+<script>
+__APP_JS__
+</script>
+</body>
+</html>

@@ -28,3 +28,9 @@ venv/
 orders.json
 *-wrapped-*.html
 twitter-archive/
+node_modules/
+fixtures/sample/
+test/.engine.mjs
+scripts/.engine.mjs
+extension/app/
+*.tmp.mjs

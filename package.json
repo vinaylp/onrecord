@@ -1,0 +1,18 @@
+{
+  "name": "onrecord",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your year as a record, assembled on your own device from the exports you already have.",
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "node --test test/engine.test.mjs",
+    "sample": "node scripts/sample.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "playwright-core": "1.63",
+    "typescript": "^5.9.3"
+  }
+}
