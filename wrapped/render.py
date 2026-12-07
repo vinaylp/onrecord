@@ -139,12 +139,13 @@ function sClock(s){
   o+=t(92,H-250,Math.round(s.late_share*100)+"% after 7pm",{size:40,fill:T.ink});
   return frame(o);
 }
+var FULLDAY={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
 function sWeek(s){
   var k=Object.keys(s.days),v=k.map(function(d){return s.days[d];});
   var top=k[v.indexOf(Math.max.apply(null,v))];
   var o=kicker("THE WEEK");
   o+=t(92,300,"Your day is",{size:36,fill:T.dim});
-  o+=t(92,400,top+"day",{size:96,weight:800,fill:T.a1});
+  o+=t(92,400,FULLDAY[top]||top,{size:96,weight:800,fill:T.a1});
   o+=bars(v,k,{y:580,h:360,showVals:true});
   return frame(o);
 }
