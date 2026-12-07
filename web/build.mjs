@@ -22,6 +22,8 @@ fs.writeFileSync(path.join(root, 'dist', 'onrecord.html'), page('offline', CSP))
 // For self-hosting next to onrecord.html: the same policy, except the page may fetch its own offline file.
 fs.mkdirSync(path.join(root, 'dist', 'site'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'site', 'index.html'), page('web', CSP.replace("connect-src 'none'", "connect-src 'self'")));
+// The site folder is what a host serves as is (Vercel's outputDirectory, or v40.in/onrecord): the page plus its offline file.
+fs.writeFileSync(path.join(root, 'dist', 'site', 'onrecord.html'), page('offline', CSP));
 for (const f of ['index.html', 'onrecord.html']) console.log(f, (fs.statSync(path.join(root, 'dist', f)).size / 1024).toFixed(0) + ' KB');
 
 // The extension's pages may not run inline scripts, so its copy loads the same code from app.js.
