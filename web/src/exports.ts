@@ -24,6 +24,7 @@ export async function save(filename: string, data: Blob | string): Promise<strin
       return `Could not save ${filename} here.`;
     }
   }
+  if ((window as any).claude) return 'Saving files is not available in this view. Use the offline file, linked at the bottom of the page.';
   const blob = typeof data === 'string' ? new Blob([data], { type: 'text/plain' }) : data;
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
